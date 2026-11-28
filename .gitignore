@@ -1,0 +1,11 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+.env
+
+odoo_data/
+postgres_data/
+
+.vscode/
