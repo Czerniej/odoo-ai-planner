@@ -41,7 +41,14 @@ class OdooClient:
             self.connect()
         if kwargs is None:
             kwargs = {}
-            return self.models.execute_kw(self.db, self.uid, self.password, model, method, args, kwargs)
+        try:
+            return self.models.execute_kw(
+                self.db, self.uid, self.password, model, method, args, kwargs
+            )
+        except xmlrpc.client.Fault as fault:
+            if "cannot marshal None" in fault.faultString:
+                return True
+            raise
 
 if __name__ == "__main__":
     print("Testing connection to Odoo ERP")
